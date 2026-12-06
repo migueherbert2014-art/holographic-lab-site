@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050914">
+<meta name="description" content="Holographic Lab — explore o universo.">
+<title>Holographic Lab</title>
+
+<style>
+:root {
+  --bg:#050914;
+  --panel:#0c192b;
+  --blue:#20bfff;
+  --cyan:#80e7ff;
+  --text:#edf8ff;
+  --muted:#9aafc5;
+
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 7%;
+  background:#050914ee;
+  border-bottom:1px solid #1b3853;
+  backdrop-filter:blur(12px);
+}
+.logo {
+  color:var(--cyan);
+  font-size:18px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+nav {display:flex;gap:22px}
+nav a {
+  color:#b9cde0;
+  text-decoration:none;
+  font-size:13px;
+}
+nav a:hover {color:var(--cyan)}
+.hero {
+  min-height:650px;
+  padding:80px 9%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:35px;
+  background:radial-gradient(ellipse at 80% 40%,#12365a55,transparent 50%);
+}
+.hero-content {max-width:550px}
+.tag {
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:4px;
+  margin-bottom:22px;
+}
+h1 {
+  font-size:clamp(42px,7vw,75px);
+  line-height:1.08;
+  margin-bottom:24px;
+}
+h1 span {color:var(--blue)}
+.hero p,.description {
+  color:var(--muted);
+  line-height:1.8;
+}
+.actions {display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn {
+  display:inline-block;
+  padding:15px 23px;
+  border-radius:5px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+  transition:.3s;
+}
+.primary {background:var(--blue);color:#00101c}
+.primary:hover {background:var(--cyan);transform:translateY(-3px)}
+.secondary {border:1px solid #28618a;color:var(--cyan)}
+.secondary:hover {background:#102b43}
+.planet-area {
+  width:340px;
+  height:340px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+}
+.planet {
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 30%,#c5efff,transparent 12%),
+    radial-gradient(circle at 65% 70%,#064276,transparent 45%),
+    radial-gradient(circle at 35% 40%,#208acb,#06335f 75%);
+  box-shadow:inset -35px -20px 65px #000c20,
+    inset 10px 10px 35px #a5eaff66,
+    0 0 60px #168bdf55;
+  animation:float 7s ease-in-out infinite;
+}
+@keyframes float {
+  50% {transform:translateY(-18px)}
+}
+section {padding:85px 9%}
+.section-tag {
+  color:var(--blue);
+  letter-spacing:4px;
+  font-size:11px;
+  margin-bottom:15px;
+}
+.section-title {font-size:34px;margin-bottom:18px}
+.description {max-width:650px}
+.exploration {
+  background:linear-gradient(120deg,#0a1628,#07101f);
+  border-top:1px solid #17344e;
+  border-bottom:1px solid #17344e;
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:38px;
+}
+.card {
+  padding:28px;
+  background:var(--panel);
+  border:1px solid #1b3853;
+  border-radius:10px;
+  transition:.3s;
+}
+.card:hover {transform:translateY(-5px);border-color:var(--blue)}
+.symbol {font-size:35px;margin-bottom:18px}
+.card h3 {margin-bottom:12px}
+.card p {color:var(--muted);font-size:14px;line-height:1.7}
+.premium {text-align:center}
+.premium-box {
+  max-width:750px;
+  margin:35px auto 0;
+  padding:45px 25px;
+  border:1px solid #2673a0;
+  border-radius:14px;
+  background:linear-gradient(135deg,#102c49,#081426);
+}
+.premium-box p {
+  color:var(--muted);
+  line-height:1.8;
+  margin:18px auto 25px;
+  max-width:530px;
+}
+.badge {
+  display:inline-block;
+  color:var(--cyan);
+  border:1px solid #2673a0;
+  border-radius:30px;
+  padding:7px 15px;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+footer {
+  padding:30px 15px;
+  text-align:center;
+  border-top:1px solid #1b3853;
+  color:#8298ae;
+  font-size:12px;
+}
+@media(max-width:750px) {
+  header {flex-direction:column;gap:17px}
+  nav {gap:17px}
+  .hero {flex-direction:column;text-align:center;padding:65px 7%}
+  .hero-content {display:flex;flex-direction:column;align-items:center}
+  .planet-area {width:270px;height:270px}
+  .planet {width:210px;height:210px}
+  .cards {grid-template-columns:1fr}
+  section {padding:65px 7%}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">HOLOGRAPHIC LAB</div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#explorar">Explorar</a>
+    <a href="#premium">Premium</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="tag">UMA NOVA EXPERIÊNCIA ESPACIAL</div>
+    <h1>Explore o <span>Universo.</span></h1>
+    <p>
+      Descubra planetas, explore mundos distantes
+      e conheça os mistérios do espaço em uma
+      experiência interativa.
+    </p>
+    <div class="actions">
+      <a href="#explorar" class="btn primary">Conhecer o projeto</a>
+      <a href="#premium" class="btn secondary">Conhecer Premium</a>
+    </div>
+  </div>
+  <div class="planet-area">
+    <div class="planet"></div>
+  </div>
+</div>
+
+<section class="exploration" id="explorar">
+  <div class="section-tag">EXPLORAÇÃO</div>
+  <h2 class="section-title">O universo está ao seu alcance.</h2>
+  <p class="description">
+    Uma plataforma de exploração astronômica
+    criada para aproximar você do espaço.
+  </p>
+
+  <div class="cards">
+    <article class="card">
+      <div class="symbol">🪐</div>
+      <h3>Sistema Solar</h3>
+      <p>Conheça o Sol, os oito planetas e suas luas.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">🌌</div>
+      <h3>Universo profundo</h3>
+      <p>Descubra galáxias, nebulosas e buracos negros.</p>
+    </article>
+    <article class="card">
+      <div class="symbol">🛰️</div>
+      <h3>Exploração espacial</h3>
+      <p>Conheça missões espaciais e objetos em órbita.</p>
+    </article>
+  </div>
+</section>
+
+<section id="premium" class="premium">
+  <div class="section-tag">EXPERIÊNCIA AVANÇADA</div>
+  <h2 class="section-title">Holographic Premium</h2>
+  <p class="description" style="margin:auto">
+    Amplie sua exploração com experiências
+    especiais e recursos avançados.
+  </p>
+
+  <div class="premium-box">
+    <div class="badge">PREMIUM</div>
+    <h2>Descubra ainda mais.</h2>
+    <p>
+      Recursos adicionais, modelos detalhados
+      e novas experiências de exploração.
+      Os recursos Premium serão apresentados
+      quando estiverem disponíveis.
+    </p>
+    <a href="#contato" class="btn primary">Saiba mais</a>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="section-tag">PROJETO</div>
+  <h2 class="section-title">O futuro da exploração espacial.</h2>
+  <p class="description">
+    O Holographic Lab está em desenvolvimento.
+    Acompanhe as novidades e futuras atualizações.
+  </p>
+</section>
+</main>
+
+<footer>
+  © 2026 Holographic Lab. Todos os direitos reservados.
+  <p style="margin-top:9px">Exploração. Ciência. Descoberta.</p>
+</footer>
+</body>
+</html>
